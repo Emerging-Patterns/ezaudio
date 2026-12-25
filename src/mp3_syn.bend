@@ -1551,22 +1551,18 @@ def blk.arm2(got: Lg, pcm: Array<F32>, syn: Array<F32>, +nch: U32, +tm: U32) -> 
 
 # open a block: preamble, then the four pairs
 def blk.arm(got: Bg, +nch: U32, +tm: U32) -> Bg:
-  match got:
-    case Bg{st, gr, syn}:
-      match st:
-        case Sb{lin, pcm}:
-          blk.arm2(blk.pre(lin, gr, nch, u.add(u.mul(tm, 64), 960), tm), pcm, syn, nch, tm)
+  Bg{st, gr, syn} = got
+  Sb{lin, pcm} = st
+  blk.arm2(blk.pre(lin, gr, nch, u.add(u.mul(tm, 64), 960), tm), pcm, syn, nch, tm)
 
 # a finished row, with the window table the next row still reads
 type Sr is Type:
   Sr{st: Sb, syn: Array<F32>}
 
 def blk.row1(got: Mw, pcm: Array<F32>, +nch: U32, +tm: U32, +ii: U32) -> Sr:
-  match got:
-    case Mw{mk, syn}:
-      match mk:
-        case Mk{st, lin2}:
-          Sr{Sb{lin2, mac.put(pcm, st, nch, u.mul(u.mul(32, nch), tm), ii)}, syn}
+  Mw{mk, syn} = got
+  Mk{st, lin2} = mk
+  Sr{Sb{lin2, mac.put(pcm, st, nch, u.mul(u.mul(32, nch), tm), ii)}, syn}
 
 def blk.row3(got: Sr, gr: Array<F32>) -> Bg:
   match got:
@@ -1599,11 +1595,9 @@ def blk.step2(
 
 # one row of the block, from i = 14 down to 0
 def blk.step(got: Bg, +nch: U32, +tm: U32, +ii: U32) -> Bg:
-  match got:
-    case Bg{st, gr, syn}:
-      match st:
-        case Sb{lin, pcm}:
-          blk.step2(blk.i(lin, gr, nch, u.add(u.mul(tm, 64), 960), tm, ii), pcm, syn, nch, tm, ii)
+  Bg{st, gr, syn} = got
+  Sb{lin, pcm} = st
+  blk.step2(blk.i(lin, gr, nch, u.add(u.mul(tm, 64), 960), tm, ii), pcm, syn, nch, tm, ii)
 
 # fifteen rows
 def blk.i.go(hop: Nat, got: Bg, +nch: U32, +tm: U32, +ii: U32) -> Bg:
