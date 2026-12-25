@@ -930,11 +930,9 @@ def st.gran(
 
 # one granule through the filterbank: the granule channels it takes, then synthesis
 def st.syn(gp: Gp, st: St) -> St & List<&2, Gl>:
-  match gp:
-    case Gp{+spec, rest}:
-      match st:
-        case St{+hz, +nch, +ov, +qmf, _fresh, +lib, acc}:
-          (st.gran(Syn.syn.gran(spec, ov, qmf, nch), hz, nch, lib, acc), rest)
+  Gp{+spec, rest} = gp
+  St{+hz, +nch, +ov, +qmf, _fresh, +lib, acc} = st
+  (st.gran(Syn.syn.gran(spec, ov, qmf, nch), hz, nch, lib, acc), rest)
 
 def st.lib(st: St) -> Lib:
   match st:
