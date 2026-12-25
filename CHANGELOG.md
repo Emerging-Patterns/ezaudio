@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/Emerging-Patterns/ezaudio/compare/v0.7.0...v0.8.0) (2026-12-25)
+
+
+### Bug Fixes
+
+* **lint:** bolt 1.88.0, shorter ez.toml ([#67](https://github.com/Emerging-Patterns/ezaudio/issues/67)) ([e082b76](https://github.com/Emerging-Patterns/ezaudio/commit/e082b764eb09b6d06d832a226eab2a7040dfe57e))
+
 ## [0.7.0](https://github.com/Emerging-Patterns/ezaudio/compare/v0.6.0...v0.7.0) (2026-11-16)
 
 
