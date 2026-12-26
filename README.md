@@ -4,19 +4,22 @@ Audio for [Bend 2](https://github.com/bendlang/bend).
 
 ## Install
 
-ezaudio is built and checked on bend 2.0.41.
+ezaudio is built and checked on the Bend [flake.nix](flake.nix) pins.
 
 With [Bend](https://github.com/bendlang/bend) alone there is no install
 step: import ezaudio by its hub name and `bend` fetches it from
-[the hub](https://hub.bend-lang.com) into `~/.bend/lib` on the first run.
-`emerging-ezaudio@0.4.0.0` is ezaudio v0.4.0:
+[the hub](https://hub.bend-lang.com) into `~/.bend/lib` on the first run:
 
+<!-- x-release-please-start-version -->
 ```
-import emerging-ezaudio@0.4.0.0/main.bend as Au
+import emerging-ezaudio@0.8.0.0/main.bend as Au
 ```
+<!-- x-release-please-end -->
 
-That name resolves to `0xd2dab0fbc9db2e9ba3da65dae724eb41`.
-To pin by content instead, import `0xd2dab0fbc9db2e9ba3da65dae724eb41/main.bend`.
+<!-- x-release-please-start-version -->
+To pin it by content instead, import `0x<hash>/main.bend`, with the hash
+<https://hub.bend-lang.com/name/emerging-ezaudio@0.8.0.0> answers with.
+<!-- x-release-please-end -->
 
 Use 0.4.0 or later. Versions before 0.4.0 on the hub carry no LICENSE
 file, so the hub shows them under the default license in its terms, not
@@ -39,12 +42,14 @@ file of that PCM. `decode_mp3` reads MPEG-1 Layer III into `f32` frames.
 filterbank, MDCT and Huffman coder. `count`, `fill`, `trim`, and `concat` are the raw-frame
 helpers. Resampling is not in this version.
 
+<!-- x-release-please-start-version -->
 ```
-import emerging-ezaudio@0.4.0.0/main.bend as Au
+import emerging-ezaudio@0.8.0.0/main.bend as Au
 
 def main() -> U32:
   Au.rate(Au.clip(8000, 1, Au.s16(), [0, 1]))
 ```
+<!-- x-release-please-end -->
 
 ## Compliance
 
