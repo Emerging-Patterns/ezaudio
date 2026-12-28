@@ -3,5 +3,4 @@ name = "ezaudio"
 entry = "main.bend"
 [tools]
 [tools.bolt]
-git = "https://github.com/Emerging-Patterns/bolt"
-tag = "v1.88.0"
+hub = "bolt@1.90.0.0"
