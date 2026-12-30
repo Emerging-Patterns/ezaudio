@@ -1,3 +1,5 @@
+![ezaudio](https://raw.githubusercontent.com/Emerging-Patterns/.github/main/assets/banners/ezaudio.png)
+
 # ezaudio
 
 Audio encoding, decoding, and frame helpers for [Bend 2](https://github.com/bendlang/bend), supporting WAV and MP3.
